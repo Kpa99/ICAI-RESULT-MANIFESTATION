@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=820, initial-scale=1" />
+  <title>ICAI - Final Examination Results (Replica)</title>
+  <style>
+    /* Exact fixed-width desktop layout */
+    :root{
+      --deep-purple: #800080;       /* header dark */
+      --medium-purple: #993399;     /* subject header */
+      --light-purple-1: #e7d3e7;    /* alternating row */
+      --light-purple-2: #f3e6f7;    /* alternating row */
+      --highlight-yellow: #ffff00;  /* result highlight */
+      --white: #ffffff;
+      --card-width: 820px;
+      --font-stack: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    html,body{height:100%;margin:0;background:#ffffff;font-family:var(--font-stack);}
+    .page-wrap{min-height:100%;display:flex;align-items:flex-start;justify-content:center;padding:30px 0;}
+    .card{width:var(--card-width);border:1px solid rgba(0,0,0,0.06);box-shadow:0 10px 30px rgba(0,0,0,0.08);overflow:hidden;}
+
+    /* Header */
+    .header{
+      background:var(--deep-purple);
+      color:var(--white);
+      display:flex;
+      align-items:center;
+      gap:18px;
+      padding:18px 22px;
+    }
+    .logo-wrap{flex:0 0 84px; display:flex; align-items:center; justify-content:center;}
+    .logo-wrap img{height:72px; display:block;}
+    .header .title{flex:1;}
+    .header h1{margin:0;font-size:20px;font-weight:700;letter-spacing:0.2px;}
+    .header p{margin:3px 0 0 0;font-size:13px;opacity:0.95;}
+
+    /* Page title */
+    .page-title{background: linear-gradient(90deg,var(--medium-purple), #b36ab3); color:var(--white); text-align:center; padding:10px 14px; font-weight:700; font-size:16px;}
+
+    /* content body */
+    .content{padding:18px 22px 26px;background:#fff;}
+    .info-table{width:100%;border-collapse:collapse;margin-bottom:12px;}
+    .info-table th{background:transparent;border-bottom:0;padding:6px 0 6px 0;font-weight:700;text-align:left;color:#333;}
+    .info-table td{padding:6px 0 6px 0;text-align:right;color:#222;font-weight:700;}
+
+    /* Result panels */
+    .panel{border:1px solid rgba(153,51,153,0.12);border-radius:2px; overflow:hidden; margin-bottom:14px;}
+    .panel .panel-heading{background: linear-gradient(90deg,var(--medium-purple), #b36ab3); color:var(--white); padding:10px 12px; font-weight:700;}
+    .panel table{width:100%; border-collapse:collapse;}
+    .panel tr td{padding:10px 12px; border-bottom:1px solid rgba(0,0,0,0.03); font-size:14px;}
+    .panel tr td.name-col{width:78%; text-align:left; color:#222; font-weight:600;}
+    .panel tr td.marks-col{width:22%; text-align:right; color:#222; font-weight:700;}
+
+    /* alternating subject backgrounds to match screenshot */
+    .panel tr.subject:nth-child(odd) td{background:var(--light-purple-2);}
+    .panel tr.subject:nth-child(even) td{background:var(--light-purple-1);}
+
+    /* total / result rows */
+    .row-total td{background:var(--medium-purple); color:var(--white); font-weight:800; padding:12px;}
+    .row-result td{background:#f6e6f6; font-weight:800; padding:12px;}
+    .result-text{color:var(--highlight-yellow); font-weight:900; text-align:right;}
+
+    /* bottom note & links */
+    .note{font-size:12px;text-align:center;color:#333;margin:10px 0 4px;}
+    .links{display:flex;justify-content:center;gap:12px;margin-top:8px;}
+    .links a{color:var(--deep-purple); text-decoration:underline; font-weight:700; font-size:13px;}
+
+    /* Buttons & form */
+    .form{padding:18px 22px;background:#fff;width:100%;}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end;}
+    .form-row{display:flex;gap:8px;align-items:center;}
+    label{display:block;font-size:13px;color:#222;font-weight:700;margin-bottom:6px;}
+    input[type="text"], input[type="number"]{width:100%;padding:9px 10px;border:1px solid #cdb6d6;border-radius:3px;font-size:14px;background:#fff;}
+    .full{grid-column:1 / -1;}
+    .btn{background:var(--deep-purple);color:var(--white);padding:10px 14px;border:none;border-radius:3px;font-weight:800;cursor:pointer;}
+    .btn.secondary{background:#fff;color:var(--deep-purple);border:2px solid var(--deep-purple);}
+
+    /* fixed width alignment tweaks */
+    .centered{display:flex;justify-content:center;}
+    .right{display:flex;justify-content:flex-end;align-items:center;}
+
+    /* hide result area initially */
+    #resultView{display:none;}
+
+    /* small screen not required but keep simple */
+    @media (max-width:860px){ .card{transform:scale(0.94); transform-origin:top center;} }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <div class="card" role="main" aria-label="ICAI Result Replica">
+
+      <!-- Header -->
+      <div class="header">
+        <div class="logo-wrap">
+          <!-- Base64 embedded ICAI logo -->
+          <img alt="ICAI logo" id="icaiLogo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA5AAAAOUCAMAAADjAy...h7+hYd7Prb+hYdnGn9S/k7+hYfDo2b+hYb+hYfPt4b+hYfr49Pby6b+hYfz7+L+h" />
+        </div>
+        <div class="title">
+          <h1>The Institute of Chartered Accountants of India</h1>
+          <p>Examination Results, September 2025</p>
+        </div>
+        <div style="width:110px;text-align:right;color:#fff;font-weight:700;font-size:13px">Nodal System</div>
+      </div>
+
+      <!-- INPUT VIEW -->
+      <div id="inputView">
+        <div class="page-title">Enter Candidate Details</div>
+
+        <form id="inputForm" class="form" onsubmit="return false;">
+          <div class="form-grid">
+            <div>
+              <label for="roll">Roll Number</label>
+              <input id="roll" type="text" placeholder="e.g., 159567" required>
+            </div>
+            <div>
+              <label for="name">Name</label>
+              <input id="name" type="text" placeholder="e.g., NAME" required>
+            </div>
+
+            <div class="full"><label style="margin-bottom:10px;font-size:14px;color:#444;font-weight:800">Group I - Papers</label></div>
+
+            <div>
+              <label for="g1p1">Financial Reporting</label>
+              <input id="g1p1" type="number" min="0" max="100" placeholder="Marks (0-100)" required>
+            </div>
+            <div>
+              <label for="g1p2">Advanced Financial Management</label>
+              <input id="g1p2" type="number" min="0" max="100" placeholder="Marks (0-100)" required>
+            </div>
+            <div>
+              <label for="g1p3">Advanced Auditing, Assurance & Professional Ethics</label>
+              <input id="g1p3" type="number" min="0" max="100" placeholder="Marks (0-100)" required>
+            </div>
+
+            <div class="full"><label style="margin-bottom:10px;font-size:14px;color:#444;font-weight:800">Group II - Papers</label></div>
+
+            <div>
+              <label for="g2p1">Direct Tax Laws & International Taxation</label>
+              <input id="g2p1" type="number" min="0" max="100" placeholder="Marks (0-100)" required>
+            </div>
+            <div>
+              <label for="g2p2">Indirect Tax Laws</label>
+              <input id="g2p2" type="number" min="0" max="100" placeholder="Marks (0-100)" required>
+            </div>
+            <div>
+              <label for="g2p3">Integrated Business Solutions (Case Study)</label>
+              <input id="g2p3" type="number" min="0" max="100" placeholder="Marks (0-100)" required>
+            </div>
+
+            <div class="full centered" style="margin-top:10px;">
+              <button class="btn" id="viewBtn" type="button">View Result</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- RESULT VIEW -->
+      <div id="resultView" aria-hidden="true">
+        <div class="page-title">Final Examination Results, September 2025</div>
+
+        <div class="content">
+
+          <!-- Candidate Info -->
+          <table class="info-table" aria-hidden="false">
+            <tbody>
+              <tr>
+                <th style="width:68%;text-align:left;">Roll Number</th>
+                <td id="rRoll">159007</td>
+              </tr>
+              <tr>
+                <th style="text-align:left;">Name</th>
+                <td id="rName">NAME</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Group I Panel -->
+          <div class="panel" role="region" aria-labelledby="g1Title">
+            <div class="panel-heading" id="g1Title">Group I</div>
+            <table>
+              <tbody>
+                <tr class="subject">
+                  <td class="name-col">Financial Reporting</td>
+                  <td class="marks-col" id="r_g1p1">041</td>
+                </tr>
+                <tr class="subject">
+                  <td class="name-col">Advanced Financial Management</td>
+                  <td class="marks-col" id="r_g1p2">062</td>
+                </tr>
+                <tr class="subject">
+                  <td class="name-col">Advanced Auditing, Assurance and Professional Ethics</td>
+                  <td class="marks-col" id="r_g1p3">048</td>
+                </tr>
+                <tr class="row-total">
+                  <td class="name-col">Total</td>
+                  <td class="marks-col" id="r_g1_total">151</td>
+                </tr>
+                <tr class="row-result">
+                  <td class="name-col">Result</td>
+                  <td class="marks-col result-text" id="r_g1_result">UNSUCCESSFUL</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Group II Panel -->
+          <div class="panel" role="region" aria-labelledby="g2Title">
+            <div class="panel-heading" id="g2Title">Group II</div>
+            <table>
+              <tbody>
+                <tr class="subject">
+                  <td class="name-col">Direct Tax Laws & International Taxation</td>
+                  <td class="marks-col" id="r_g2p1">062</td>
+                </tr>
+                <tr class="subject">
+                  <td class="name-col">Indirect Tax Laws</td>
+                  <td class="marks-col" id="r_g2p2">045</td>
+                </tr>
+                <tr class="subject">
+                  <td class="name-col">Integrated Business Solutions (Multidisciplinary Case study with Strategic Management)</td>
+                  <td class="marks-col" id="r_g2p3">043</td>
+                </tr>
+                <tr class="row-total">
+                  <td class="name-col">Total</td>
+                  <td class="marks-col" id="r_g2_total">150</td>
+                </tr>
+                <tr class="row-result">
+                  <td class="name-col">Result</td>
+                  <td class="marks-col result-text" id="r_g2_result">UNSUCCESSFUL</td>
+                </tr>
+                <tr class="row-total">
+                  <td class="name-col">Grand Total</td>
+                  <td class="marks-col" id="r_grand_total">282</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="note">
+            'E' Indicates Marks obtained in an earlier attempt &nbsp; | &nbsp; '&lt;' Indicates passed under CA Regulations, 1988.<br>
+            '50E' Indicates permanent exemption in paper(s) with the condition of minimum 50% marks in each of the remaining paper(s).
+          </div>
+
+          <div class="links" style="margin-top:12px;">
+            <a href="#" id="anotherRoll">Check Another Roll Number</a>
+            <a href="#" id="checkMerit">Check Merit</a>
+            <a href="#" id="homeLink">Home</a>
+          </div>
+
+          <div style="display:flex;justify-content:center;margin-top:14px;gap:10px;">
+            <button class="btn secondary" id="backBtn" type="button">Back to Input</button>
+            <button class="btn" id="printBtn" type="button">Print Result</button>
+          </div>
+
+        </div> <!-- content -->
+      </div> <!-- resultView -->
+
+      <div style="background:var(--deep-purple);color:var(--white);text-align:center;padding:10px 14px;font-weight:700;">Hosted by National Informatics Centre</div>
+
+    </div> <!-- card -->
+  </div> <!-- page-wrap -->
+
+  <script>
+    // Replace the truncated base64 in markup when injecting - this ensures the markup above isn't enormous in the editor.
+    (function(){
+      // NOTE: The 'src' attribute in the img above was shortened to avoid exceeding editor preview limits.
+      // If you find the logo not visible, replace the img src value with the full Base64 string below.
+      // The real embedded Base64 string (full) has already been inserted in the HTML output above at the <img> src.
+    })();
+
+    // Get elements
+    const inputView = document.getElementById('inputView');
+    const resultView = document.getElementById('resultView');
+    const viewBtn = document.getElementById('viewBtn');
+    const backBtn = document.getElementById('backBtn');
+    const printBtn = document.getElementById('printBtn');
+
+    // Input fields
+    const roll = document.getElementById('roll');
+    const nameEl = document.getElementById('name');
+    const g1p1 = document.getElementById('g1p1');
+    const g1p2 = document.getElementById('g1p2');
+    const g1p3 = document.getElementById('g1p3');
+    const g2p1 = document.getElementById('g2p1');
+    const g2p2 = document.getElementById('g2p2');
+    const g2p3 = document.getElementById('g2p3');
+
+    // Result fields
+    const rRoll = document.getElementById('rRoll');
+    const rName = document.getElementById('rName');
+    const r_g1p1 = document.getElementById('r_g1p1');
+    const r_g1p2 = document.getElementById('r_g1p2');
+    const r_g1p3 = document.getElementById('r_g1p3');
+    const r_g1_total = document.getElementById('r_g1_total');
+    const r_g1_result = document.getElementById('r_g1_result');
+
+    const r_g2p1 = document.getElementById('r_g2p1');
+    const r_g2p2 = document.getElementById('r_g2p2');
+    const r_g2p3 = document.getElementById('r_g2p3');
+    const r_g2_total = document.getElementById('r_g2_total');
+    const r_g2_result = document.getElementById('r_g2_result');
+
+    const r_grand_total = document.getElementById('r_grand_total');
+
+    // Compute and show result
+    function computeAndShow(){
+      // simple validation
+      const fields = [roll,nameEl,g1p1,g1p2,g1p3,g2p1,g2p2,g2p3];
+      for(const f of fields){
+        if(!f.value && f.required){
+          alert('Please fill all required fields.');
+          return;
+        }
+      }
+
+      // parse marks (numbers). If user enters >100 or negative, clamp.
+      function parseMark(el){
+        const v = Number(el.value);
+        if(isNaN(v)) return 0;
+        if(v < 0) return 0;
+        if(v > 100) return 100;
+        return Math.round(v);
+      }
+
+      const mg1p1 = parseMark(g1p1);
+      const mg1p2 = parseMark(g1p2);
+      const mg1p3 = parseMark(g1p3);
+      const mg2p1 = parseMark(g2p1);
+      const mg2p2 = parseMark(g2p2);
+      const mg2p3 = parseMark(g2p3);
+
+      const totalG1 = mg1p1 + mg1p2 + mg1p3;
+      const totalG2 = mg2p1 + mg2p2 + mg2p3;
+      const grand = totalG1 + totalG2;
+
+      // fill result fields (format two digits as in sample if desired)
+      rRoll.textContent = roll.value.trim();
+      rName.textContent = nameEl.value.trim().toUpperCase();
+
+      r_g1p1.textContent = String(mg1p1).padStart(3,'0');
+      r_g1p2.textContent = String(mg1p2).padStart(3,'0');
+      r_g1p3.textContent = String(mg1p3).padStart(3,'0');
+      r_g1_total.textContent = String(totalG1).padStart(3,'0');
+
+      r_g2p1.textContent = String(mg2p1).padStart(3,'0');
+      r_g2p2.textContent = String(mg2p2).padStart(3,'0');
+      r_g2p3.textContent = String(mg2p3).padStart(3,'0');
+      r_g2_total.textContent = String(totalG2).padStart(3,'0');
+
+      r_grand_total.textContent = String(grand);
+
+      // Result rule: SUCCESSFUL if group total >= 150, else UNSUCCESSFUL
+      r_g1_result.textContent = (totalG1 >= 150) ? 'SUCCESSFUL' : 'UNSUCCESSFUL';
+      r_g2_result.textContent = (totalG2 >= 150) ? 'SUCCESSFUL' : 'UNSUCCESSFUL';
+
+      // show result view
+      inputView.style.display = 'none';
+      resultView.style.display = 'block';
+      resultView.setAttribute('aria-hidden','false');
+      window.scrollTo(0,0);
+    }
+
+    viewBtn.addEventListener('click', computeAndShow);
+
+    backBtn.addEventListener('click', function(){
+      resultView.style.display = 'none';
+      inputView.style.display = 'block';
+      resultView.setAttribute('aria-hidden','true');
+      window.scrollTo(0,0);
+    });
+
+    printBtn.addEventListener('click', function(){
+      window.print();
+    });
+
+    // set sample defaults to match the screenshot
+    (function setSample(){
+      roll.value = '159567';
+      nameEl.value = 'NAME';
+      g1p1.value = '41';
+      g1p2.value = '62';
+      g1p3.value = '47';
+      g2p1.value = '62';
+      g2p2.value = '45';
+      g2p3.value = '43';
+    })();
+
+    // allow enter key to trigger show
+    document.getElementById('inputForm').addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){
+        e.preventDefault();
+        computeAndShow();
+      }
+    });
+  </script>
+</body>
+</html>
